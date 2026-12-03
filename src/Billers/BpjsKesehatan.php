@@ -26,7 +26,7 @@ class BpjsKesehatan extends Biller
 
     public function recovery(): string
     {
-        return self::RECOVERY_STATUS_THEN_REVERSAL;
+        return self::RECOVERY_REVERSAL;
     }
 
     protected function nameFieldId(): int

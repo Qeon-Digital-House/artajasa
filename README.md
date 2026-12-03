@@ -3,12 +3,18 @@
 Laravel package for the ArtaJasa **New Gate bersamaPayment** API: a signed
 HTTP client and the billers RRQ sells.
 
-| Biller | billerId | APIs (AJ appendix) |
-|---|---|---|
-| PLN Postpaid | `45040` | inquiry, payment |
-| PLN Non Taglis | `45041` | inquiry, payment |
-| PLN Prepaid (token) | `45039` | inquiry, payment, advice |
-| BPJS Kesehatan ("BPJS Keluarga") | `45006` | inquiry, payment, reversal |
+| Biller | billerId | APIs (AJ appendix) | `recovery()` |
+|---|---|---|---|
+| PLN Postpaid | `45040` | inquiry, payment | `none` |
+| PLN Non Taglis | `45041` | inquiry, payment | `none` |
+| PLN Prepaid (token) | `45039` | inquiry, payment, advice | `advice` |
+| BPJS Kesehatan ("BPJS Keluarga") | `45006` | inquiry, payment, reversal | `reversal` |
+
+There is **no status API** for these billers (confirmed by AJ). `recovery()`
+says what the host can do with a payment that got no clear answer: resend it
+to `advice`, `reversal` it, or nothing (`none`: settle it from AJ or the H+1
+reconciliation report). Advice only settles a bill on RC 00; any other answer,
+05 included, leaves it unknown.
 
 The package is protocol only: signing, transId, request bodies per biller,
 reading billInfo, receipts and response-code verdicts. Orders, persistence,
@@ -79,7 +85,7 @@ if (ResponseCode::inquirySucceeded($inquiry)) {
     switch (ResponseCode::paymentVerdict($payment)) {
         case ResponseCode::VERDICT_SUCCESS: $receipt = $biller->receipt($payment['body']); break;
         case ResponseCode::VERDICT_FAILED:  /* refund */ break;
-        default:                            /* suspect: $client->advice($body) / status / reversal */
+        default:                            /* suspect: see $biller->recovery() */
     }
 }
 ```

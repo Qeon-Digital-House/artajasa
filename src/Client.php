@@ -193,6 +193,11 @@ class Client
         return $this->send(self::API_ADVICE, $body, $this->timeout);
     }
 
+    /**
+     * Generic New Gate check status. Not available for the PLN and BPJS
+     * billers: AJ confirmed there is no status API for them (the gateway
+     * answers 404). Kept for billers that list it.
+     */
     public function status(array $body): array
     {
         return $this->send(self::API_STATUS, $body, $this->timeout);
