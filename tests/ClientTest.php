@@ -75,14 +75,12 @@ class ClientTest extends TestCase
         $client->payment($this->body());
         $client->advice($this->body());
         $client->status($this->body());
-        $client->reversal($this->body());
 
         $urls = Http::recorded()->map(fn ($pair) => $pair[0]->url())->all();
         $this->assertSame([
             'https://aj.test/gw/payments/payment',
             'https://aj.test/gw/payments/advice',
             'https://aj.test/gw/payments/status',
-            'https://aj.test/gw/payments/reversal',
         ], $urls);
     }
 

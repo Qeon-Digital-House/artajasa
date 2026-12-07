@@ -41,8 +41,6 @@ class Client
 
     public const API_STATUS = 'status';
 
-    public const API_REVERSAL = 'reversal';
-
     protected $baseUrl;
 
     protected $pathPrefix;
@@ -201,12 +199,6 @@ class Client
     public function status(array $body): array
     {
         return $this->send(self::API_STATUS, $body, $this->timeout);
-    }
-
-    /** BPJS only: same transId and transData as the payment it reverses. */
-    public function reversal(array $body): array
-    {
-        return $this->send(self::API_REVERSAL, $body, $this->timeout);
     }
 
     public function url(string $api): string

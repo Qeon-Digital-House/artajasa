@@ -13,12 +13,9 @@ abstract class Biller
     /** Resend the payment body to /advice (PLN Prepaid). */
     public const RECOVERY_ADVICE = 'advice';
 
-    /** Reverse the payment with /reversal (BPJS). */
-    public const RECOVERY_REVERSAL = 'reversal';
-
     /**
      * No API answers for a timed-out payment: the outcome comes from AJ (ops)
-     * or the H+1 reconciliation report (PLN Postpaid, PLN Non Taglis).
+     * or the H+1 reconciliation report (PLN Postpaid, PLN Non Taglis, BPJS).
      */
     public const RECOVERY_NONE = 'none';
 
@@ -26,11 +23,6 @@ abstract class Biller
      * @deprecated AJ confirmed there is no status API for these billers (2026-12-03).
      */
     public const RECOVERY_STATUS = 'status';
-
-    /**
-     * @deprecated AJ confirmed there is no status API for these billers (2026-12-03).
-     */
-    public const RECOVERY_STATUS_THEN_REVERSAL = 'status_reversal';
 
     /** product_group.provider_code, e.g. "45040" or "45039:20000". */
     protected $providerCode;
@@ -75,7 +67,7 @@ abstract class Biller
 
     /**
      * How a payment with no clear answer is recovered, from the APIs AJ lists
-     * per biller: advice (45039), reversal (45006), or none (45040, 45041).
+     * per biller: advice (45039), or none (45040, 45041, 45006).
      */
     public function recovery(): string
     {

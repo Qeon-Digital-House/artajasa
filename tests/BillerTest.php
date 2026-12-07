@@ -49,11 +49,11 @@ class BillerTest extends TestCase
 
     public function test_recovery_differs_per_biller(): void
     {
-        // The APIs AJ lists per biller; there is no status API for any of them.
+        // The APIs AJ lists per biller; no status API, and no reversal for BPJS.
         $this->assertSame(Biller::RECOVERY_NONE, Billers::fromProviderCode('45040')->recovery());
         $this->assertSame(Biller::RECOVERY_NONE, Billers::fromProviderCode('45041')->recovery());
         $this->assertSame(Biller::RECOVERY_ADVICE, Billers::fromProviderCode('45039:20000')->recovery());
-        $this->assertSame(Biller::RECOVERY_REVERSAL, Billers::fromProviderCode('45006')->recovery());
+        $this->assertSame(Biller::RECOVERY_NONE, Billers::fromProviderCode('45006')->recovery(), 'BPJS has no reversal');
     }
 
     public function test_postpaid_inquiry_and_payment_body(): void

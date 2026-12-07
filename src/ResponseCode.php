@@ -7,7 +7,7 @@ namespace Rrq\ArtaJasa;
  *
  * Only a code that definitely refuses a payment may fail it: anything that
  * leaves the outcome open (no answer, an unreadable answer, 68 late response,
- * or a switch/biller fault) is a suspect, recovered by advice/status/reversal
+ * or a switch/biller fault) is a suspect, recovered by advice (PLN Prepaid) or by ops
  * and never paid again.
  */
 final class ResponseCode
@@ -22,9 +22,6 @@ final class ResponseCode
 
     /** Late response, link down, database problem, unable to route, system malfunction. */
     public const UNCERTAIN = ['68', '89', '91', '92', '96'];
-
-    /** Reversal accepted, or already reversed (94 duplicate reversal). */
-    public const REVERSED = ['00', '94'];
 
     /**
      * Verdict of a payment, advice or status answer.

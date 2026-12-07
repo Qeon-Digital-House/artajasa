@@ -8,11 +8,12 @@ HTTP client and the billers RRQ sells.
 | PLN Postpaid | `45040` | inquiry, payment | `none` |
 | PLN Non Taglis | `45041` | inquiry, payment | `none` |
 | PLN Prepaid (token) | `45039` | inquiry, payment, advice | `advice` |
-| BPJS Kesehatan ("BPJS Keluarga") | `45006` | inquiry, payment, reversal | `reversal` |
+| BPJS Kesehatan ("BPJS Keluarga") | `45006` | inquiry, payment | `none` |
 
-There is **no status API** for these billers (confirmed by AJ). `recovery()`
+There is **no status API** for these billers, and **no reversal** for BPJS
+(both confirmed by AJ). `recovery()`
 says what the host can do with a payment that got no clear answer: resend it
-to `advice`, `reversal` it, or nothing (`none`: settle it from AJ or the H+1
+to `advice`, or nothing (`none`: settle it from AJ or the H+1
 reconciliation report). Advice only settles a bill on RC 00; any other answer,
 05 included, leaves it unknown.
 
@@ -27,7 +28,7 @@ application (`rrq-topup`).
 "repositories": {
     "artajasa": { "type": "vcs", "url": "https://github.com/Qeon-Digital-House/artajasa.git" }
 },
-"require": { "rrq/artajasa": "^1.0" }
+"require": { "rrq/artajasa": "^2.0" }
 ```
 
 The service provider is auto-discovered. Publish the config if the app needs

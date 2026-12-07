@@ -33,7 +33,7 @@ tests/                       PHPUnit + Testbench; FakeRedis for the counters
   timestamp.
 - billInfo is read by spec field name first (`Biller::value()`); add the
   spec's names to `fieldNames()` for a new biller.
-- Release with a **tag** (`vX.Y.Z`); the host requires `^1.0`, not `dev-main`.
+- Release with a **tag** (`vX.Y.Z`); the host requires `^2.0`, not `dev-main`.
 
 ## Tests
 

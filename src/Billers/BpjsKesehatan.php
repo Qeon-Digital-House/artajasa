@@ -4,7 +4,8 @@ namespace Rrq\ArtaJasa\Billers;
 
 /**
  * BPJS Kesehatan (45006, "BPJS Keluarga" in AJ's appendix): inquiry +
- * payment + reversal. idCustomer = Nomor VA; billKey1 = number of months to
+ * payment (no reversal, confirmed by AJ: a timed-out payment is settled with AJ
+ * or the H+1 report). idCustomer = Nomor VA; billKey1 = number of months to
  * pay, "01".."12" (second_target), which changes billAmount.
  */
 class BpjsKesehatan extends Biller
@@ -22,11 +23,6 @@ class BpjsKesehatan extends Biller
     public function title(): string
     {
         return 'BPJS Kesehatan';
-    }
-
-    public function recovery(): string
-    {
-        return self::RECOVERY_REVERSAL;
     }
 
     protected function nameFieldId(): int
